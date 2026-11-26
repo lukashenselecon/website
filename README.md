@@ -114,7 +114,7 @@ uses system font fallbacks. Abstracts and citation panels use native HTML
 - `authors=[...]` controls citation author order, including Lukas. The fallback
   sorts names alphabetically by surname; use explicit metadata when available.
 - `random_order=True` marks randomized order with ⓡ in the citation panel and
-  adds an author-order note to BibTeX.
+  adds `nameorder = {random}` to BibTeX for `econ.bst`.
 - `cite_year` supplies the citation year when the displayed status is not a year.
 - `v`, `vs`, and `flag` control venue, volume/pages, and forthcoming status.
 - `cite_v` overrides `v` in citations and BibTeX. Set it to `Working paper`
@@ -130,6 +130,8 @@ uses system font fallbacks. Abstracts and citation panels use native HTML
 Citation and BibTeX formatting is implemented in `build.py`, with a link to
 [econ.bst](https://ctan.org/pkg/econ-bst) for randomized-order entries. Check the
 rendered citation and BibTeX after changing publication metadata.
+BibTeX uses `@article` for working papers, with `journal = {Working Paper}`
+or the named series (such as `IZA Discussion Paper`) and its number.
 
 `PEOPLE` maps coauthor names to URLs. Chinese pages also use `SURNAMES` and
 `ZH_NAMES`; ambiguous surnames are not linked automatically. Verify a person's

@@ -289,27 +289,17 @@ def bibtex(p):
                  if w.lower() not in ("the","a","an","and","of","in","on","for","from","to","about","evidence")), "paper")
     key = "%s%s%s" % (_ascii(_split(people[0])[1]), yr or "wp", _ascii(word))
     forthcoming = bool(p.get("flag"))
-    kind = "article" if (vol or forthcoming) else ("techreport" if "Discussion Paper" in venue else "unpublished")
-    f = [("author", auth), ("title", "{%s}" % title)]
-    note = None
-    if kind == "article":
-        f.append(("journal", venue))
-        if vol: f.append(("volume", vol))
-        if num: f.append(("number", num))
-        if pages: f.append(("pages", pages))
-        if forthcoming: note = "Forthcoming"
-    elif kind == "techreport":
-        m = re.search(r"(\d{4,6})", venue)
-        f += [("institution", "IZA Institute of Labor Economics"), ("type", "IZA Discussion Paper")]
-        if m: f.append(("number", m.group(1)))
-    else:
-        note = venue or "Working paper"
+    series = re.match(r"^(IZA Discussion Paper)\s+(\d+)\b", venue)
+    journal = series.group(1) if series else ("Working Paper" if venue.lower() == "working paper" else venue or "Working Paper")
+    f = [("author", auth), ("title", "{%s}" % title), ("journal", journal)]
+    if vol: f.append(("volume", vol))
+    if num or series: f.append(("number", num or series.group(2)))
+    if pages: f.append(("pages", pages))
     if yr: f.append(("year", yr))
-    if p.get("random_order"):
-        note = (note + ". " if note else "") + "Author order randomized"
-    if note: f.append(("note", note))
+    if forthcoming: f.append(("note", "Forthcoming"))
+    if p.get("random_order"): f.append(("nameorder", "random"))
     w = max(len(k) for k,_ in f)
-    return "@%s{%s,\n%s\n}" % (kind, key, ",\n".join("  %-*s = {%s}" % (w,k,v) for k,v in f))
+    return "@article{%s,\n%s\n}" % (key, ",\n".join("  %-*s = {%s}" % (w,k,v) for k,v in f))
 
 # ---------- one entry ----------
 BST = "https://ctan.org/pkg/econ-bst"
