@@ -117,6 +117,9 @@ uses system font fallbacks. Abstracts and citation panels use native HTML
   adds an author-order note to BibTeX.
 - `cite_year` supplies the citation year when the displayed status is not a year.
 - `v`, `vs`, and `flag` control venue, volume/pages, and forthcoming status.
+- `cite_v` overrides `v` in citations and BibTeX. Set it to `Working paper`
+  for revise-and-resubmits and conditional acceptances; keep their submission
+  status in `v` for the visible entry only.
 - `a_en` and `a_zh` supply the visible coauthor text. Keep them consistent with
   the full author list when editing a paper.
 - `pdf("name.pdf", "https://fallback")` selects the local file in `papers/` when

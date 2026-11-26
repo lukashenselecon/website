@@ -96,16 +96,18 @@ WPS = [
   a_en="Girum Abebe, Stefano Caria, Sara Spaziani &amp; Fran&ccedil;ois Gerard", a_zh="与 Abebe、Caria、Spaziani、Gerard 合著",
   v="Conditionally accepted based on pre-results review: Journal of Development Economics",
   vz="基于结果前评审有条件接收：Journal of Development Economics",
+  cite_v="Working paper",
   authors=["Girum Abebe","Stefano Caria","Sara Spaziani","Lukas Hensel","François Gerard"], cite_year=2025,
   ab="We propose the first study testing firms&rsquo; demand for insurance against layoff costs. Job-loss insurance policies for workers, such as severance pay, impose substantial financial burdens on firms precisely when they face shocks motivating layoffs. We evaluate demand for a novel product, Severance Insurance, which protects firms against these costs, among formal employers in Addis Ababa, Ethiopia. Guided by a model of firm behavior in the presence of layoff risk and Severance Insurance, we estimate key parameters to assess the welfare effects of this product: firms&rsquo; value of insurance and adverse selection in insurance purchase. We also provide evidence of hypothetical behavioral responses to insurance, including moral hazard through increased layoffs, firm growth and workforce formalization. Our findings offer critical insights for designing employer-based social insurance policies and shed light on firms&rsquo; capacity to manage risk.",
   links=[("draft","工作论文",pdf("designing-severance-insurance.pdf","https://afosterri.org/jdepreresults/wp-content/uploads/2025/11/abebe-caria-spaziani-hensel-gerard-designing-severance-insurance-0eec1b64a5769d0280159fc16bc1fcfd.pdf"))]),
 
- dict(y="R&amp;R", yz="修改重投", t="Jobseekers&rsquo; Beliefs about Comparative Advantage and (Mis)Directed Search",
+ dict(y="Cond. acc.", yz="有条件接收", t="Jobseekers&rsquo; Beliefs about Comparative Advantage and (Mis)Directed Search",
   a_en="Andrea Kiss, Robert Garlick &amp; Kate Orkin", a_zh="与 Kiss、Garlick、Orkin 合著",
   authors=["Andrea Kiss","Robert Garlick","Kate Orkin","Lukas Hensel"], random_order=True, cite_year=2024,
   ab="Worker sorting into tasks and occupations has long been recognized as an important feature of labor markets. But this sorting may be inefficient if jobseekers have imperfect information about their skills and therefore apply to jobs that poorly match their skills. To test this idea, we study two field experiments that give young South African jobseekers information on their results from standardized assessments of job-relevant skills. Information redirects jobseekers&rsquo; search toward jobs that value skills where they score relatively highly, without raising their search effort. Information also substantially raises earnings, consistent with inefficient sorting due to imperfect information.",
   coverage=[("VoxDev","VoxDev","https://voxdev.org/topic/labour-markets/helping-jobseekers-understand-their-skills-boosted-earnings-south-africa")],
-  v="Resubmitted to AEJ: Applied", vz="已重投 AEJ: Applied",
+  v="Conditionally accepted at AEJ: Applied", vz="AEJ: Applied 有条件接收",
+  cite_v="Working paper",
   links=[("draft","工作论文",pdf("comparative-advantage-beliefs.pdf","https://github.com/Luthor113/papers/raw/main/comparative_advantage_beliefs_and_misdirected_search.pdf"))]),
 
  dict(y="R&amp;R", yz="修改重投", t="From Followers to Leaders: The Career Impact of High-quality Managers",
@@ -114,6 +116,7 @@ WPS = [
   ab="How does manager quality affect subordinates&rsquo; career progression? We leverage frequent worker-manager reassignments to identify the causal effect of manager quality on workers&rsquo; career outcomes in the context of managerial teams at a large construction firm. Using both difference-in-differences and instrumental variable approaches, we find that exposure to a high-quality manager increases workers&rsquo; subsequent promotion rates by 9 to 13 percentage points. We provide evidence in support of managerial human capital transmission as the primary mechanism: effects are concentrated among workers and positions that require most managerial skills, and exposed workers earn significantly higher performance-based bonuses.",
   v="Revise and resubmit at Management Science",
   vz="Management Science 修改重投",
+  cite_v="Working paper",
   links=[("draft","工作论文",pdf("followers-to-leaders.pdf","https://www.iza.org/publications/dp/17848/from-followers-to-leaders-the-career-impact-of-high-quality-managers"))]),
 
  dict(y="2026", t="Facts, Role Models, and Frontline Effort: Evidence from Garment Workers in Vietnam",

@@ -252,6 +252,9 @@ def _year(p):
     y = _plain(p["y"])
     return y if y.isdigit() else ""
 
+def _citation_venue(p):
+    return _plain(p.get("cite_v", p.get("v", "")))
+
 def formatted(p):
     people = _names(p)
     bits = []
@@ -266,7 +269,7 @@ def formatted(p):
     yr = _year(p) or "n.d"          # the format string adds the final period
     t = _plain(p["t"])
     t = t if t[-1:] in "?!" else t + "."
-    out = '%s. %s. “%s” %s' % (who, yr, t, _plain(p.get("v","")))
+    out = '%s. %s. “%s” %s' % (who, yr, t, _citation_venue(p))
     vol, num, pages = _volpages(p.get("vs"))
     if vol:
         out += " %s" % vol
@@ -280,7 +283,7 @@ def bibtex(p):
     people = _names(p)
     auth = " and ".join("%s, %s" % (_split(n)[1], _split(n)[0]) for n in people)
     if p.get("etal"): auth += " and others"
-    yr = _year(p); title = _plain(p["t"]); venue = _plain(p.get("v",""))
+    yr = _year(p); title = _plain(p["t"]); venue = _citation_venue(p)
     vol, num, pages = _volpages(p.get("vs"))
     word = next((w for w in re.findall(r"[A-Za-z]+", title)
                  if w.lower() not in ("the","a","an","and","of","in","on","for","from","to","about","evidence")), "paper")
