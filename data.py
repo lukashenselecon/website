@@ -106,7 +106,7 @@ WPS = [
   authors=["Andrea Kiss","Robert Garlick","Kate Orkin","Lukas Hensel"], random_order=True, cite_year=2024,
   ab="Worker sorting into tasks and occupations has long been recognized as an important feature of labor markets. But this sorting may be inefficient if jobseekers have imperfect information about their skills and therefore apply to jobs that poorly match their skills. To test this idea, we study two field experiments that give young South African jobseekers information on their results from standardized assessments of job-relevant skills. Information redirects jobseekers&rsquo; search toward jobs that value skills where they score relatively highly, without raising their search effort. Information also substantially raises earnings, consistent with inefficient sorting due to imperfect information.",
   coverage=[("VoxDev","VoxDev","https://voxdev.org/topic/labour-markets/helping-jobseekers-understand-their-skills-boosted-earnings-south-africa")],
-  v="Conditionally accepted at AEJ: Applied", vz="AEJ: Applied 有条件接收",
+  v="Conditionally accepted at American Economic Journal: Applied Economics", vz="American Economic Journal: Applied Economics 有条件接收",
   cite_v="Working paper",
   links=[("draft","工作论文",pdf("comparative-advantage-beliefs.pdf","https://github.com/Luthor113/papers/raw/main/comparative_advantage_beliefs_and_misdirected_search.pdf"))]),
 
