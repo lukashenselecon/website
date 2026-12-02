@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import csv
 import hashlib
 import hmac
 import html
@@ -67,6 +68,17 @@ CREATE TABLE IF NOT EXISTS access_attempts (
   window_start TEXT NOT NULL,
   count INTEGER NOT NULL,
   PRIMARY KEY(ip_hash, window_start)
+);
+CREATE TABLE IF NOT EXISTS gender_survey_responses (
+  respondent_gender TEXT NOT NULL CHECK (respondent_gender IN ('woman', 'man', 'another', 'prefer_not')),
+  career_agree INTEGER NOT NULL CHECK (career_agree IN (0, 1)),
+  career_all INTEGER NOT NULL CHECK (career_all BETWEEN 0 AND 100),
+  career_men INTEGER NOT NULL CHECK (career_men BETWEEN 0 AND 100),
+  career_women INTEGER NOT NULL CHECK (career_women BETWEEN 0 AND 100),
+  childcare_agree INTEGER NOT NULL CHECK (childcare_agree IN (0, 1)),
+  childcare_all INTEGER NOT NULL CHECK (childcare_all BETWEEN 0 AND 100),
+  childcare_men INTEGER NOT NULL CHECK (childcare_men BETWEEN 0 AND 100),
+  childcare_women INTEGER NOT NULL CHECK (childcare_women BETWEEN 0 AND 100)
 );
 """
 
@@ -324,6 +336,68 @@ def create_app(config: dict | None = None) -> Flask:
     def require_csrf():
         if not secrets.compare_digest(request.form.get("csrf", ""), csrf):
             abort(403)
+
+    @app.post("/api/gender-survey/submit")
+    def gender_survey_submit():
+        # No account, cookie, IP address, user agent, or submission time is saved.
+        if request.content_length is not None and request.content_length > 4096:
+            abort(413)
+        if request.form.get("website"):
+            abort(400)
+        origin = request.headers.get("Origin")
+        if origin and origin != "https://lukashensel.com":
+            abort(403)
+        gender = request.form.get("respondent_gender", "")
+        if gender not in {"woman", "man", "another", "prefer_not"}:
+            abort(400)
+        opinions = []
+        for name in ("career_agree", "childcare_agree"):
+            answer = request.form.get(name)
+            if answer not in ("agree", "disagree"):
+                abort(400)
+            opinions.append(int(answer == "agree"))
+        estimates = []
+        for name in ("career_all", "career_men", "career_women",
+                     "childcare_all", "childcare_men", "childcare_women"):
+            raw = request.form.get(name, "")
+            if not raw.isascii() or not raw.isdecimal() or len(raw) > 3 or not 0 <= int(raw) <= 100:
+                abort(400)
+            estimates.append(int(raw))
+        db = connect_db(app.config["DATABASE"])
+        try:
+            with db:
+                db.execute(
+                    "INSERT INTO gender_survey_responses "
+                    "(respondent_gender, career_agree, career_all, career_men, career_women, "
+                    "childcare_agree, childcare_all, childcare_men, childcare_women) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (gender, opinions[0], estimates[0], estimates[1], estimates[2],
+                     opinions[1], estimates[3], estimates[4], estimates[5]),
+                )
+        finally:
+            db.close()
+        return redirect("/gender-survey-confirmed", code=303)
+
+    @app.get("/api/gender-survey/admin/export.csv")
+    @admin_required
+    def gender_survey_export():
+        db = connect_db(app.config["DATABASE"])
+        try:
+            rows = db.execute(
+                "SELECT respondent_gender, career_agree, career_all, career_men, career_women, "
+                "childcare_agree, childcare_all, childcare_men, childcare_women "
+                "FROM gender_survey_responses"
+            ).fetchall()
+        finally:
+            db.close()
+        output = io.StringIO()
+        writer = csv.writer(output)
+        writer.writerow(("respondent_gender", "career_agree", "career_all", "career_men", "career_women",
+                         "childcare_agree", "childcare_all", "childcare_men", "childcare_women"))
+        writer.writerows(tuple(row) for row in rows)
+        return Response(output.getvalue(), mimetype="text/csv", headers={
+            "Content-Disposition": 'attachment; filename="gender-survey.csv"'
+        })
 
     @app.get("/api/office-hours/admin/")
     @admin_required

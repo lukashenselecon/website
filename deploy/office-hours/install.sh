@@ -99,6 +99,14 @@ location ^~ /api/office-hours/ {
     proxy_set_header X-Forwarded-Proto $scheme;
     proxy_read_timeout 60s;
 }
+location ^~ /api/gender-survey/ {
+    client_max_body_size 4k;
+    access_log off;
+    proxy_pass http://127.0.0.1:8765;
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_read_timeout 30s;
+}
 NGINX
 
 systemctl disable --now lukas-office-hours-digest.timer 2>/dev/null || true

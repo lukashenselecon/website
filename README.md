@@ -31,6 +31,7 @@ repository root, so the instructions work wherever the folder is checked out.
 | Courses, supervision, and reference-letter guidance | `teaching()` in `build.py` |
 | Visible office-hours times, sign-up, and confirmation pages | `OFFICE_HOURS_EN`, `OFFICE_HOURS_ZH`, `office_hours()`, and `office_hours_confirmed()` in `build.py` |
 | Booking API, private owner view, and Monday in-app summary | `office_hours/`; see `deploy/office-hours/README.md` |
+| Unlisted Development Economics gender survey | `gender_survey()` in `build.py`; response API and private CSV export in `office_hours/app.py` |
 | CV page summary | `cv()` in `build.py` |
 | Downloadable CV | [cv.pdf](cv.pdf); local LaTeX source is under `Academic CV/` |
 | Portrait and profile buttons | `assets/photo.jpg`, `PROFILE_BUTTONS` in `build.py` |
@@ -83,8 +84,7 @@ production links extensionless.
 
 ## Pages and assets
 
-As checked against the local source on October 19, 2026, the build writes
-20 HTML files:
+The build writes 24 HTML files:
 
 - Six main pages in English and Chinese: Home, CV, Publications, Work in
   Progress, Teaching and Supervision, and Office Hours sign-up.
@@ -93,6 +93,8 @@ As checked against the local source on October 19, 2026, the build writes
   matching language.
 - An English visiting guide and a Chinese-path redirect to that English page.
 - English and Chinese booking confirmation pages.
+- An unlisted English gender survey and confirmation page, each with a Chinese
+  redirect stub.
 
 The twelve main pages are in the sitemap. Confirmation pages are omitted from
 it and marked `noindex`; they show a receipt only after a successful booking
@@ -164,6 +166,10 @@ booking service is also separate: install and test it on the server before
 publishing pages that call its API. Its source is excluded from the static web
 root, and its database and uploads live under `/var/lib/lukas-office-hours/`.
 See `deploy/office-hours/README.md` for the private configuration and checks.
+The gender survey uses the same service and database. Update that service and
+verify `/api/gender-survey/` before publishing the survey page. Share the
+unlisted `/gender-survey` URL directly with students; it is omitted from
+navigation and the sitemap.
 
 ## Current maintenance notes
 

@@ -237,6 +237,26 @@ details.dd[open] .car{transform:rotate(90deg)}
 .confirmation-save{margin:0 0 18px}
 .booking-confirmation .cta{cursor:pointer}
 .booking-confirmation .meta{margin:14px 0 0}
+
+/* Development Economics class survey */
+.gender-survey{margin:30px 0 42px}
+.survey-item{border-top:1px solid var(--rule);padding:22px 0 28px}
+.survey-item h2{font-size:21px;line-height:1.3;margin:0 0 12px}
+.survey-statement{font-size:18px;font-weight:600;line-height:1.5;margin:0 0 20px}
+.gender-survey fieldset{border:0;margin:0;padding:0;min-width:0}
+.gender-survey legend{font-size:15px;font-weight:600;margin-bottom:9px}
+.gender-survey fieldset>label{display:inline-flex;align-items:center;gap:8px;margin:0 22px 9px 0;cursor:pointer}
+.gender-survey input[type="radio"]{accent-color:var(--ink);width:18px;height:18px;margin:0}
+.survey-estimate-all{margin:18px 0 0}
+.survey-estimate-all>label,.survey-estimates>label{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600}
+.survey-breakdown{font-size:14.5px;color:var(--muted);margin:24px 0 8px}
+.survey-estimates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0}
+.survey-number{display:inline-flex;align-items:center;gap:8px;font-weight:400}
+.survey-number input{width:90px;padding:9px 10px;border:1px solid var(--rule-2);border-radius:3px;background:var(--card);color:var(--ink);font:inherit}
+.survey-gender{border-top:1px solid var(--rule)!important;padding:22px 0!important}
+.survey-gender .meta{margin:0 0 12px}
+.gender-survey .cta{cursor:pointer}
+@media (max-width:640px){.survey-estimates{grid-template-columns:1fr}}
 @media (max-width:640px){
   .booking-confirmation{padding:20px 18px}
   .confirmation-facts>div{grid-template-columns:minmax(0,1fr);gap:3px}

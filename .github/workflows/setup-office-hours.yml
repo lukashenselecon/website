@@ -76,4 +76,10 @@ jobs:
             echo "Private report returned $report_status without owner login; expected 401." >&2
             exit 1
           fi
-          echo 'Live booking API and private report are responding.'
+          survey_status=$(curl -sS -o /dev/null -w '%{http_code}' \
+            'https://lukashensel.com/api/gender-survey/admin/export.csv')
+          if [ "$survey_status" != 401 ]; then
+            echo "Private survey export returned $survey_status without owner login; expected 401." >&2
+            exit 1
+          fi
+          echo 'Live booking API and private reports are responding.'

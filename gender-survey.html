@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gender lecture survey · Lukas Hensel</title>
+<meta name="description" content="Anonymous Development Economics class survey about gender-role beliefs.">
+<link rel="canonical" href="https://lukashensel.com/gender-survey">
+<link rel="alternate" hreflang="en" href="https://lukashensel.com/gender-survey">
+<link rel="alternate" hreflang="zh-Hans" href="https://lukashensel.com/zh/gender-survey">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Gender lecture survey · Lukas Hensel">
+<meta property="og:description" content="Anonymous Development Economics class survey about gender-role beliefs.">
+<meta property="og:url" content="https://lukashensel.com/gender-survey">
+<meta property="og:image" content="https://lukashensel.com/assets/photo.jpg">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="/assets/style.css?v=e5ddb803">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="head">
+<a class="name" href="/">Lukas Hensel</a>
+<div class="right">
+<nav class="nav" aria-label="Main"><a href="/">Home</a><a href="/cv">CV</a><a href="/publications">Publications</a><a href="/work-in-progress">Work in Progress</a><a href="/teaching">Teaching</a></nav>
+<div class="lang"><a href="/gender-survey" hreflang="en" aria-current="true">EN</a><a href="/zh/gender-survey" hreflang="zh-Hans">中文</a></div>
+</div>
+</header>
+<main id="main">
+<p class="lbl">Development Economics · Gender lecture</p>
+<h1>Beliefs about gender roles</h1>
+<p>This short survey asks for your own view and your estimate of your classmates' views. For each statement, estimate agreement across the whole class first, then separately among men and women. Please answer privately and submit once. There are no right answers.</p>
+<p class="meta">No name, email address, account, cookie, IP address, or submission time is stored with your answers. Your individual response will not be shown in class.</p>
+<form class="gender-survey" method="post" action="/api/gender-survey/submit" autocomplete="off">
+  <section class="survey-item" aria-labelledby="career-title">
+    <h2 id="career-title">Career priority</h2>
+    <p class="survey-statement">“It is appropriate for a man to move to another city for his partner’s career, even if it slows his own.”</p>
+    <fieldset><legend>Do you personally agree?</legend>
+      <label><input type="radio" name="career_agree" value="agree" required> Agree</label>
+      <label><input type="radio" name="career_agree" value="disagree" required> Disagree</label>
+    </fieldset>
+    <div class="survey-estimate-all">
+      <label>What percentage of all students in this class do you think agree?<span class="survey-number"><input type="number" name="career_all" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+    <p class="survey-breakdown">Now estimate separately:</p>
+    <div class="survey-estimates">
+      <label>What percentage of men in this class do you think agree?<span class="survey-number"><input type="number" name="career_men" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+      <label>What percentage of women in this class do you think agree?<span class="survey-number"><input type="number" name="career_women" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+  </section>
+  <section class="survey-item" aria-labelledby="childcare-title">
+    <h2 id="childcare-title">Childcare and paid work</h2>
+    <p class="survey-statement">“It is appropriate for a father to take primary responsibility for a young child while the mother works full time.”</p>
+    <fieldset><legend>Do you personally agree?</legend>
+      <label><input type="radio" name="childcare_agree" value="agree" required> Agree</label>
+      <label><input type="radio" name="childcare_agree" value="disagree" required> Disagree</label>
+    </fieldset>
+    <div class="survey-estimate-all">
+      <label>What percentage of all students in this class do you think agree?<span class="survey-number"><input type="number" name="childcare_all" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+    <p class="survey-breakdown">Now estimate separately:</p>
+    <div class="survey-estimates">
+      <label>What percentage of men in this class do you think agree?<span class="survey-number"><input type="number" name="childcare_men" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+      <label>What percentage of women in this class do you think agree?<span class="survey-number"><input type="number" name="childcare_women" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+  </section>
+  <fieldset class="survey-gender"><legend>How do you describe your gender?</legend>
+    <p class="meta">This lets us compare predictions with the responses of men and women in this class. You may choose “Prefer not to say.”</p>
+    <label><input type="radio" name="respondent_gender" value="woman" required> Woman</label>
+    <label><input type="radio" name="respondent_gender" value="man" required> Man</label>
+    <label><input type="radio" name="respondent_gender" value="another" required> Another gender</label>
+    <label><input type="radio" name="respondent_gender" value="prefer_not" required> Prefer not to say</label>
+  </fieldset>
+  <div class="booking-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="cta" type="submit">Submit anonymous response</button>
+</form></main>
+<footer>
+Guanghua School of Management, Peking University, Beijing &nbsp;·&nbsp; <a href="mailto:lukas.hensel@gsm.pku.edu.cn">lukas.hensel@gsm.pku.edu.cn</a><br>
+
+</footer>
+<script>
+/* Copy buttons for citations. No external requests; if this does not run the
+   text is still there to select. */
+(function(){
+  if(!navigator.clipboard) return;
+  document.querySelectorAll("[data-copy]").forEach(function(b){
+    b.hidden=false;
+    b.addEventListener("click",function(){
+      var box=b.parentNode, src=box.querySelector("pre")||box.querySelector("p");
+      navigator.clipboard.writeText(src.innerText).then(function(){
+        var t=b.textContent; b.textContent=b.dataset.done||"Copied"; b.dataset.done2=1;
+        b.setAttribute("data-done","1");
+        setTimeout(function(){b.textContent=t;b.removeAttribute("data-done");},1600);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

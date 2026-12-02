@@ -3,5 +3,6 @@ Allow: /
 Disallow: /stats/
 Disallow: /signups/
 Disallow: /api/office-hours/
+Disallow: /api/gender-survey/
 
 Sitemap: https://lukashensel.com/sitemap.xml

@@ -1,6 +1,11 @@
 # Office-hours service deployment
 
 The static sign-up pages use the API at `/api/office-hours/`.
+The unlisted Development Economics gender survey uses `/api/gender-survey/`
+in the same service and database. Its response table contains only answers,
+estimates, and a selected gender category. The survey endpoint does not save
+names, email addresses, IP addresses, user agents, cookies, or submission times.
+Its nginx location has `access_log off`.
 The API is a separate Python service on the existing server. Static `rsync --delete`
 deployments exclude its source, database, uploads, and secrets. **Install and
 verify this service before publishing the new static pages.**
@@ -77,6 +82,15 @@ preserves existing bookings.
 The Monday task uses the same protected API to fetch the next Tuesday's
 bookings. It does not replace the owner view, which can be checked at any time.
 
+## Gender survey responses
+
+Download the private CSV at
+`https://lukashensel.com/api/gender-survey/admin/export.csv` using the same
+owner credentials as the booking view. Do not show individual rows to the
+class. The form is at `/gender-survey`, without a navigation or sitemap link.
+Because it has no sign-in or individual token, it cannot prevent duplicate or
+nonstudent submissions; distribute the URL only to the class.
+
 ## Verify before publication
 
 1. Confirm the service is active with `systemctl status lukas-office-hours`.
@@ -88,6 +102,9 @@ bookings. It does not replace the owner view, which can be checked at any time.
    requests and returns Tuesday's bookings when signed in as `lukas`.
 5. Confirm `systemctl list-timers lukas-office-hours-maintenance.timer` shows
    a weekly Monday 21:00 Beijing cleanup.
+6. Confirm `/api/gender-survey/admin/export.csv` returns 401 without Basic
+   Auth and a CSV with owner credentials. Test a submission before collecting
+   real responses, then remove that test row from the private SQLite database.
 
 Each Tuesday's bookings close Monday at 20:00 Beijing time. The private report
 contains names, email addresses, purposes, and attachment links. With no email

@@ -507,6 +507,55 @@ def office_hours(lang):
 <section id="booking-receipt" class="booking-receipt" hidden aria-live="polite"></section>
 </section><script src="/assets/office-hours.js?v={OFFICE_HOURS_JS_V}" defer></script>'''
 
+def gender_survey():
+    return '''<p class="lbl">Development Economics · Gender lecture</p>
+<h1>Beliefs about gender roles</h1>
+<p>This short survey asks for your own view and your estimate of your classmates' views. For each statement, estimate agreement across the whole class first, then separately among men and women. Please answer privately and submit once. There are no right answers.</p>
+<p class="meta">No name, email address, account, cookie, IP address, or submission time is stored with your answers. Your individual response will not be shown in class.</p>
+<form class="gender-survey" method="post" action="/api/gender-survey/submit" autocomplete="off">
+  <section class="survey-item" aria-labelledby="career-title">
+    <h2 id="career-title">Career priority</h2>
+    <p class="survey-statement">“It is appropriate for a man to move to another city for his partner’s career, even if it slows his own.”</p>
+    <fieldset><legend>Do you personally agree?</legend>
+      <label><input type="radio" name="career_agree" value="agree" required> Agree</label>
+      <label><input type="radio" name="career_agree" value="disagree" required> Disagree</label>
+    </fieldset>
+    <div class="survey-estimate-all">
+      <label>What percentage of all students in this class do you think agree?<span class="survey-number"><input type="number" name="career_all" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+    <p class="survey-breakdown">Now estimate separately:</p>
+    <div class="survey-estimates">
+      <label>What percentage of men in this class do you think agree?<span class="survey-number"><input type="number" name="career_men" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+      <label>What percentage of women in this class do you think agree?<span class="survey-number"><input type="number" name="career_women" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+  </section>
+  <section class="survey-item" aria-labelledby="childcare-title">
+    <h2 id="childcare-title">Childcare and paid work</h2>
+    <p class="survey-statement">“It is appropriate for a father to take primary responsibility for a young child while the mother works full time.”</p>
+    <fieldset><legend>Do you personally agree?</legend>
+      <label><input type="radio" name="childcare_agree" value="agree" required> Agree</label>
+      <label><input type="radio" name="childcare_agree" value="disagree" required> Disagree</label>
+    </fieldset>
+    <div class="survey-estimate-all">
+      <label>What percentage of all students in this class do you think agree?<span class="survey-number"><input type="number" name="childcare_all" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+    <p class="survey-breakdown">Now estimate separately:</p>
+    <div class="survey-estimates">
+      <label>What percentage of men in this class do you think agree?<span class="survey-number"><input type="number" name="childcare_men" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+      <label>What percentage of women in this class do you think agree?<span class="survey-number"><input type="number" name="childcare_women" min="0" max="100" step="1" inputmode="numeric" required><span>%</span></span></label>
+    </div>
+  </section>
+  <fieldset class="survey-gender"><legend>How do you describe your gender?</legend>
+    <p class="meta">This lets us compare predictions with the responses of men and women in this class. You may choose “Prefer not to say.”</p>
+    <label><input type="radio" name="respondent_gender" value="woman" required> Woman</label>
+    <label><input type="radio" name="respondent_gender" value="man" required> Man</label>
+    <label><input type="radio" name="respondent_gender" value="another" required> Another gender</label>
+    <label><input type="radio" name="respondent_gender" value="prefer_not" required> Prefer not to say</label>
+  </fieldset>
+  <div class="booking-trap" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+  <button class="cta" type="submit">Submit anonymous response</button>
+</form>'''
+
 def office_hours_confirmed(lang):
     zh = lang == "zh"
     return f'''<p class="lbl">{'办公时间' if zh else 'Office hours'}</p>
@@ -707,6 +756,34 @@ for slug, fn, t_en, t_zh, d_en, d_zh in PAGES:
         out = ("zh/" if lang=="zh" else "")+((slug+".html") if slug else "index.html")
         write(out, html); n+=1
 
+# Course survey is shared directly with students, not listed in navigation or sitemap.
+survey_slug = "gender-survey"
+survey_page = head("en", survey_slug, "Gender lecture survey · Lukas Hensel",
+                   "Anonymous Development Economics class survey about gender-role beliefs.")
+survey_page = survey_page.replace('<meta charset="utf-8">',
+    '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+write("gender-survey.html", survey_page + header("en", survey_slug) + gender_survey()
+      + footer("en", profiles=False)); n += 1
+write("zh/gender-survey.html",
+      '<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">'
+      '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/gender-survey">'
+      '<link rel="canonical" href="%s/gender-survey"><title>Gender lecture survey</title></head>'
+      '<body><p><a href="/gender-survey">Open the survey in English</a>.</p>'
+      '<script>location.replace("/gender-survey")</script></body></html>' % SITE); n += 1
+thanks = head("en", "gender-survey-confirmed", "Survey response · Lukas Hensel", "")
+thanks = thanks.replace('<meta charset="utf-8">',
+    '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+thanks += header("en", "gender-survey-confirmed")
+thanks += '<p class="lbl">Development Economics · Gender lecture</p><h1>Thank you</h1><p>Your response has been saved.</p>'
+thanks += footer("en", profiles=False)
+write("gender-survey-confirmed.html", thanks); n += 1
+write("zh/gender-survey-confirmed.html",
+      '<!doctype html><html lang="zh-Hans"><head><meta charset="utf-8">'
+      '<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/gender-survey-confirmed">'
+      '<link rel="canonical" href="%s/gender-survey-confirmed"><title>Survey response</title></head>'
+      '<body><p><a href="/gender-survey-confirmed">View the confirmation in English</a>.</p>'
+      '<script>location.replace("/gender-survey-confirmed")</script></body></html>' % SITE); n += 1
+
 # The receipt is reached only after a successful booking. It is deliberately
 # omitted from the sitemap and shows no confirmation on a direct visit.
 for lang in ("en", "zh"):
@@ -825,7 +902,7 @@ write("zh/visiting.html", ('<!doctype html>\n<html lang="zh-Hans">\n<head>\n<met
       '<script>location.replace("/visiting")</script>\n</body>\n</html>\n') % SITE); n+=1
 
 # robots + sitemap
-write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /stats/\nDisallow: /signups/\nDisallow: /api/office-hours/\n\nSitemap: %s/sitemap.xml\n" % SITE)
+write("robots.txt", "User-agent: *\nAllow: /\nDisallow: /stats/\nDisallow: /signups/\nDisallow: /api/office-hours/\nDisallow: /api/gender-survey/\n\nSitemap: %s/sitemap.xml\n" % SITE)
 urls=[]
 for slug,_,_,_,_,_ in PAGES:
     for lang in ("en","zh"):
