@@ -1,4 +1,4 @@
-"""Add the booking API proxy to the site's nginx vhost with rollback."""
+"""Add the API proxy and reload nginx after updating its snippet."""
 
 from __future__ import annotations
 
@@ -42,7 +42,10 @@ def main() -> None:
     if not found:
         raise SystemExit("Could not find the lukashensel.com nginx server block.")
     if not changes:
-        print("The nginx office-hours include is already present.")
+        # install.sh may have replaced the included snippet even when the vhost
+        # itself is unchanged. nginx must reload to pick up new API locations.
+        subprocess.run(["systemctl", "reload", "nginx"], check=True)
+        print("The nginx office-hours include is already present; nginx reloaded.")
         return
 
     backup_dir = Path(tempfile.mkdtemp(prefix="office-hours-nginx-", dir="/root"))
